@@ -9,6 +9,8 @@ import sqlite3
 
 import bcrypt
 
+MAX_PASSWORD_BYTES = 72          # bcrypt cannot use more than this, and raises an error if you try
+
 
 # ---- passwords (Week 9) -----------------------------------------------------
 
@@ -74,6 +76,8 @@ def register_user(conn, username, password):
         return False, "Username cannot be empty."
     if len(password) < 8:
         return False, "Password must be at least 8 characters."
+    if len(password.encode("utf-8")) > MAX_PASSWORD_BYTES:
+        return False, "Password is too long (the limit is 72 characters)."
     try:
         add_user(conn, username, generate_hash(password))
     except sqlite3.IntegrityError:          # the UNIQUE rule on username
@@ -83,6 +87,8 @@ def register_user(conn, username, password):
 
 def login_user(conn, username, password):
     """Check a username and password. Returns (True or False, a message)."""
+    if len(password.encode("utf-8")) > MAX_PASSWORD_BYTES:
+        return False, "Wrong username or password."
     user = get_user(conn, username.strip())
     if user is not None and is_valid_hash(password, user[2]):
         return True, "Welcome back!"
