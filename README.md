@@ -2,6 +2,8 @@
 
 A Streamlit web app about two kinds of natural disaster. Users register and log in, then search, chart and edit real earthquake and storm data. An optional AI page answers questions about the data.
 
+**Live app:** https://earthquake-and-storm-data.streamlit.app/
+
 <img src="images/earthquake.jpg" alt="Road broken by the 2018 Anchorage earthquake" width="49%">
 <img src="images/storm.jpg" alt="Hurricane Michael seen from space" width="49%">
 
